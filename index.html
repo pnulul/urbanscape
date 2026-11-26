@@ -122,6 +122,7 @@
   .app .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .6s ease}
   .app:hover .ph img{transform:scale(1.04)}
   .app .ph.layered{position:relative}
+  a.ph{display:block;cursor:pointer}
   .app .ph.layered img{position:absolute;inset:0;filter:none}
   .app h3{font-family:var(--display);font-weight:600;font-size:clamp(18px,1.8vw,22px);line-height:1.25;margin:22px 0 10px}
   .app .ver{font-family:var(--display);font-size:11px;letter-spacing:.14em;color:var(--mid);text-transform:uppercase}
@@ -278,6 +279,20 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>
+/* Google Analytics (GA4) — 실제 도메인에서만 수집 */
+(function(){
+  var ok=/(^|\.)urbanscape\.kr$|pnulul\.github\.io$/.test(location.hostname);
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments);};
+  if(!ok) return;
+  var g=document.createElement('script'); g.async=true;
+  g.src='https://www.googletagmanager.com/gtag/js?id=G-C0XBW19B68';
+  document.head.appendChild(g);
+  gtag('js',new Date());
+  gtag('config','G-C0XBW19B68');
+})();
+</script>
 </head>
 <body>
 
@@ -310,7 +325,7 @@
 
     <div class="apps">
       <article class="app" id="app-sgs">
-        <div class="ph layered"><img src="img/app-sgs-bg.svg" alt="" aria-hidden="true"><img src="img/app-sgs-fg.png" alt="Smart Green Studio 대표 이미지 (예시)"></div>
+        <a class="ph layered" href="https://pnulul.github.io/smart-green-studio/" target="_blank" rel="noopener" aria-label="Smart Green Studio 열기 (새 창)"><img src="img/app-sgs-bg.svg" alt="" aria-hidden="true"><img src="img/app-sgs-fg.png" alt="Smart Green Studio 대표 이미지 (예시)"></a>
         <h3>Smart Green Studio v2</h3>
         <p style="margin-top:4px">사이트 분석부터 식재 결정까지 조경계획 전 과정을 함께하는 <b>근거기반계획 AI 에이전트</b>.<br>좌표나 행정동을 입력하면 지형과 수문, 기후, 토지이용, 녹지 구조 등 분석 지도를 출처와 함께 생성하고, 152종 수목 데이터베이스에서 사이트에 맞는 식재 팔레트를 추천합니다.</p>
         <div class="tags"><span>Gemini</span><span>Agent Development Kit</span><span>RAG</span></div>
@@ -318,7 +333,7 @@
       </article>
 
       <article class="app" id="app-gc">
-        <div class="ph layered"><img src="img/app-gc-bg.svg" alt="" aria-hidden="true"><img src="img/app-gc-fg.png" alt="Green Green 대표 이미지 (예시)"></div>
+        <a class="ph layered" href="https://pnulul.github.io/vr/" target="_blank" rel="noopener" aria-label="Green Green 열기 (새 창)"><img src="img/app-gc-bg.svg" alt="" aria-hidden="true"><img src="img/app-gc-fg.png" alt="Green Green 대표 이미지 (예시)"></a>
         <h3>Green Green v1</h3>
         <p style="margin-top:4px">수목 전지(가지치기)를 가상현실에서 연습하는 <b>수목 관리 실습 VR</b>.<br>웹 브라우저에서 바로 실행되며, 과제를 따라 나무를 살펴보고 확대, 축소하며 전지 실습을 진행합니다.</p>
         <div class="tags"><span>Web</span><span>VR</span><span>Education</span></div>
@@ -428,7 +443,7 @@
 <footer>
   <div class="wrap">
     <div class="big" tabindex="0" aria-label="PNULUL, 부산대학교 조경학과 도시조경연구실"><span class="en" aria-hidden="true">PNULUL</span><span class="ko" aria-hidden="true">부산대학교 조경학과 도시조경연구실</span></div>
-    <div class="bot">© 2026 PNULUL</div>
+    <div class="bot">© 2026 PNULUL · 방문 통계에 Google Analytics를 사용합니다</div>
   </div>
 </footer>
 
@@ -727,6 +742,36 @@
     });
   }, {rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('section[id]').forEach(function(s){ io.observe(s); });
+})();
+</script>
+<script>
+/* 방문자가 무엇을 봤는지: 섹션 / 인물 / 앱 / 뉴스 / 프로젝트 */
+(function(){
+  function ev(name,item){ try{ gtag('event',name,{item:item}); }catch(e){} }
+  var seen={};
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting && !seen[e.target.id]){ seen[e.target.id]=1; ev('section_view', e.target.id); }
+      });
+    },{threshold:.35});
+    ['application','people','project','news'].forEach(function(id){ var el=document.getElementById(id); if(el) io.observe(el); });
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-name]');
+    if(t && t.getAttribute('aria-expanded')!=='true'){ ev('person_open', t.dataset.name + (t.dataset.role ? ' ('+t.dataset.role+')' : '')); return; }
+    var a=e.target.closest('#application a');
+    if(a){ ev('app_open', (a.getAttribute('aria-label')||a.textContent||a.href).replace(/ 열기.*$/,'').trim()); return; }
+    var n=e.target.closest('#news .news-item');
+    if(n){ var h=n.querySelector('h3,.nt,strong'); ev('news_click', (h?h.textContent:n.textContent).trim().slice(0,80)); return; }
+    var pub=e.target.closest('a[href^="#pub-"]');
+    if(pub){ ev('publication_link', pub.getAttribute('href').slice(1)); }
+  },true);
+  document.querySelectorAll('#project .tile').forEach(function(tile){
+    var done=false, title=(tile.querySelector('h3')||{}).textContent||'';
+    function f(){ if(!done){ done=true; ev('project_view', title.trim()); } }
+    tile.addEventListener('mouseenter',f); tile.addEventListener('focus',f); tile.addEventListener('touchstart',f,{passive:true});
+  });
 })();
 </script>
 </body>
