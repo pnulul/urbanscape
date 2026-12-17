@@ -131,6 +131,9 @@
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
   .tags span{font-size:12px;border:1px solid var(--black);padding:2px 10px;border-radius:999px}
   .app a.more{display:inline-block;margin-top:18px;font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--black)}
+  #app-bsl button.ph{display:block;width:100%}
+  #app-bsl button.more{display:inline-block;margin-top:18px;font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--black)}
+  #app-bsl h3 button{text-align:left}
 
   /* ---------- People ---------- */
   .year-head{display:flex;align-items:baseline;justify-content:space-between;padding-top:14px;margin-bottom:28px}
@@ -341,10 +344,13 @@
       </article>
 
       <article class="app" id="app-bsl">
-        <div class="ph layered"><img src="img/app-bsl-bg.svg" alt="" aria-hidden="true"><img src="img/app-bsl-fg.png" alt="Busan Street LLM 대표 이미지 (예시)"></div>
-        <h3>Busan Street LLM</h3>
+        <form id="bsl-open" method="post" action="https://busan-street-llm.tart-cod-3763.chatgpt.site/open" target="_blank" rel="noopener">
+          <button type="submit" class="ph layered" aria-label="우리동네 보행로 AI 열기 (새 창)"><img src="img/app-bsl-bg.svg" alt="" aria-hidden="true"><img src="img/app-bsl-fg.png" alt=""></button>
+        </form>
+        <h3><button form="bsl-open" type="submit" title="우리동네 보행로 AI 열기 (새 창)">Busan Street LLM</button></h3>
         <p style="margin-top:4px">자연어 질문으로 부산의 가로경관을 분석하는 <b>가로경관 평가 AI 에이전트</b>.<br>부산 간선도로 37,167개 지점에서 수집한 148,668장의 스트리트뷰 이미지를 Vision AI로 분석해 녹시율, 천공률, 수목 수, 보행량, 활기참 데이터베이스를 구축하고, 로컬 LLM 에이전트가 자연어 질문을 데이터 연산으로 바꿔 답합니다. 외부 서버 없이 로컬 환경에서 작동합니다.</p>
         <div class="tags"><span>SegFormer</span><span>YOLOv10</span><span>CLIP</span><span>Qwen3-14B</span><span>ReAct</span></div>
+        <button class="more" form="bsl-open" type="submit">우리동네 보행로 AI 실행</button>
       </article>
     </div>
   </div>
